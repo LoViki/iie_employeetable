@@ -3,9 +3,12 @@ package com.example;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class MainController {
@@ -25,6 +28,19 @@ public class MainController {
     @FXML
     private TableColumn<Employee, Integer> salaryCol;
 
+
+    @FXML
+    private TextField idField;
+
+    @FXML
+    private TextField nameField;
+    
+    @FXML
+    private TextField cityField;
+
+    @FXML
+    private TextField salaryField;
+
     @FXML 
     void initialize(){
         System.out.println("Működik...");
@@ -43,7 +59,28 @@ public class MainController {
         employeeList.add(new Employee(5, "Nagy Ádám", "Budapest", 400));
         
         employeeTable.getItems().addAll(employeeList);
-        
+
     }
+
+    @FXML
+    void onClickAddButton(ActionEvent event) {
+        Employee emp = new Employee();
+        emp.setId(Integer.parseInt(idField.getText()));
+        emp.setName(nameField.getText());
+        emp.setCity(cityField.getText());
+        emp.setSalary(Integer.parseInt(salaryField.getText()));
+
+        employeeTable.getItems().add(emp);
+        clearFields();
+    }
+
+    //töröljük a mezők tarttzalmát:
+    void clearFields(){
+        idField.clear();
+        nameField.clear();
+        cityField.clear();
+        salaryField.clear();
+    }
+
 
 }
